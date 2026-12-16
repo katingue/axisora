@@ -488,6 +488,13 @@
                         <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@email.com" aria-describedby="erro-email">
                         <p class="erro-campo" id="erro-email" hidden>Enter a valid email address.</p>
                     </div>
+                    <div class="campo">
+                        <label for="assunto">Subject</label>
+                        <input type="text" id="assunto" name="assunto" required maxlength="120" placeholder="e.g. Cybersecurity consulting" aria-describedby="erro-assunto">
+                        <p class="erro-campo" id="erro-assunto" hidden>Enter the subject of your request.</p>
+                    </div>
+
+                    <p class="nota-lgpd">Your data will be used only to answer this request.</p>
 
                     <button type="submit" class="btn btn-ouro btn-bloco">I want to talk</button>
                     <p class="aviso-envio" id="aviso-envio" role="status" aria-live="polite"></p>
