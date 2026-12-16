@@ -489,6 +489,13 @@
                         <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="su@correo.com" aria-describedby="erro-email">
                         <p class="erro-campo" id="erro-email" hidden>Ingrese un correo electrónico válido.</p>
                     </div>
+                     <div class="campo">
+                        <label for="assunto">Asunto</label>
+                        <input type="text" id="assunto" name="assunto" required maxlength="120" placeholder="Ej.: Consultoría en ciberseguridad" aria-describedby="erro-assunto">
+                        <p class="erro-campo" id="erro-assunto" hidden>Ingrese el asunto de su solicitud.</p>
+                    </div>
+
+                    <p class="nota-lgpd">Sus datos se usarán solo para responder a esta solicitud.</p>
 
                     <button type="submit" class="btn btn-ouro btn-bloco">Quiero conversar</button>
                     <p class="aviso-envio" id="aviso-envio" role="status" aria-live="polite"></p>
