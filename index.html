@@ -487,7 +487,12 @@
                         <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="seu@email.com.br" aria-describedby="erro-email">
                         <p class="erro-campo" id="erro-email" hidden>Informe um e-mail válido.</p>
                     </div>
-
+                    <div class="campo">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" name="assunto" required maxlength="120" placeholder="Ex.: Consultoria em cibersegurança" aria-describedby="erro-assunto">
+                        <p class="erro-campo" id="erro-assunto" hidden>Informe o assunto da sua solicitação.</p>
+                    </div>
+                    <p class="nota-lgpd">Seus dados serão usados apenas para responder a esta solicitação.</p>
                     <button type="submit" class="btn btn-ouro btn-bloco">Quero conversar</button>
                     <p class="aviso-envio" id="aviso-envio" role="status" aria-live="polite"></p>
                 </form>
