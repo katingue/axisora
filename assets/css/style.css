@@ -1,7 +1,7 @@
-﻿/* =========================================================
+/* =========================================================
    AXISORA | Folha de estilo principal
    Paleta: azul-marinho (institucional), dourado (destaque),
-   branco e cinza claro (equilÃ­brio), cinza grafite (textos).
+   branco e cinza claro (equilíbrio), cinza grafite (textos).
    ========================================================= */
 
 :root {
@@ -135,7 +135,7 @@ ul {
     margin-bottom: 0.9rem;
 }
 
-/* ---------- BotÃµes ---------- */
+/* ---------- Botões ---------- */
 
 .btn {
     display: inline-flex;
@@ -186,7 +186,7 @@ ul {
     width: 100%;
 }
 
-/* ---------- CabeÃ§alho ---------- */
+/* ---------- Cabeçalho ---------- */
 
 .cabecalho {
     position: fixed;
@@ -455,7 +455,7 @@ ul {
     color: var(--ouro-claro);
 }
 
-/* ---------- SeÃ§Ãµes ---------- */
+/* ---------- Seções ---------- */
 
 .secao {
     padding: 104px 0;
@@ -584,7 +584,7 @@ ul {
     background: var(--ouro);
 }
 
-/* ---------- ServiÃ§os ---------- */
+/* ---------- Serviços ---------- */
 
 .servicos-grid {
     display: grid;
@@ -915,7 +915,7 @@ ul {
 .aviso-envio.sucesso { color: #b7f0c4; }
 .aviso-envio.erro { color: #ffd0c7; }
 
-/* ---------- RodapÃ© ---------- */
+/* ---------- Rodapé ---------- */
 
 .rodape {
     background: #071428;
@@ -1024,7 +1024,7 @@ ul {
     transform: none;
 }
 
-/* ---------- RevelaÃ§Ã£o ao rolar ---------- */
+/* ---------- Revelação ao rolar ---------- */
 
 .js .reveal {
     opacity: 0;
@@ -1032,14 +1032,14 @@ ul {
     transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* Estado visÃ­vel usa "transform" sÃ³ para a revelaÃ§Ã£o; hover usa "translate" (propriedade separada). */
+/* Estado visível usa "transform" só para a revelação; hover usa "translate" (propriedade separada). */
 
 .js .reveal.visivel {
     opacity: 1;
     transform: none;
 }
 
-/* ---------- AnimaÃ§Ãµes da rede ---------- */
+/* ---------- Animações da rede ---------- */
 
 @keyframes fluxo {
     to { stroke-dashoffset: -280; }
@@ -1051,6 +1051,62 @@ ul {
 }
 
 /* Ãšltimo valor ocupa a linha inteira, evitando item solto no grid de duas colunas. */
+/* ---------- Página de política de privacidade ---------- */
+
+.politica {
+    padding-top: calc(var(--cabecalho-altura) + 24px);
+}
+
+.politica-texto {
+    max-width: 760px;
+}
+
+.politica-texto h1 {
+    margin-bottom: 1rem;
+}
+
+.politica-texto h2 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+}
+
+.politica .btn-contorno {
+    color: var(--marinho);
+    border-color: var(--marinho);
+}
+
+.politica .btn-contorno:hover {
+    background: var(--cinza-claro);
+}
+
+/* ---------- Campos do formulário de contato ---------- */
+
+.campo textarea {
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--grafite);
+    background: var(--branco);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    resize: vertical;
+    min-height: 6rem;
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo textarea:focus {
+    border-color: var(--ouro);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.25);
+    outline: none;
+}
+
+.nota-lgpd {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0 0 1.25rem;
+}
+
 /* ---------- Seletor de idiomas ---------- */
 
 .idiomas {
