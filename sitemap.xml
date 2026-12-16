@@ -15,6 +15,18 @@
         <priority>0.3</priority>
     </url>
     <url>
+        <loc>https://axisoratecnologia.com.br/en/privacy-policy.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://axisoratecnologia.com.br/en/privacy-policy.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://axisoratecnologia.com.br/es/politica-de-privacidad.html</loc>
+        <xhtml:link rel="alternate" hreflang="es" href="https://axisoratecnologia.com.br/es/politica-de-privacidad.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    <url>
         <loc>https://axisoratecnologia.com.br/en/</loc>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://axisoratecnologia.com.br/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://axisoratecnologia.com.br/en/"/>
