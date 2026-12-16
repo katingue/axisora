@@ -1,6 +1,16 @@
 (() => {
     'use strict';
 
+    // Proteção contra clickjacking: se o site estiver dentro de um iframe de outro domínio,
+    // tenta sair do frame. Se o navegador bloquear, oculta o conteúdo.
+    if (window.top !== window.self) {
+        try {
+            window.top.location = window.self.location;
+        } catch (erro) {
+            document.documentElement.style.display = 'none';
+        }
+    }
+
     // Ativa os estados de animação apenas quando o JavaScript está disponível.
     document.documentElement.classList.add('js');
 
@@ -68,42 +78,67 @@
     // Formulário "Fale conosco" enviado para o Web3Forms, sem recarregar a página.
     const formulario = document.getElementById('formulario-contato');
     if (formulario) {
-        const campoEmail = document.getElementById('email');
-        const erroEmail = document.getElementById('erro-email');
         const avisoEnvio = document.getElementById('aviso-envio');
         const botao = formulario.querySelector('button[type="submit"]');
         const chaveConfigurada = !formulario.elements.access_key.value.startsWith('COLE_');
+        const mensagens = formulario.dataset;
+
         const emailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor) && valor.length <= 254;
+        const telefoneValido = (valor) => {
+            const digitos = valor.replace(/\D/g, '');
+            return digitos.length >= 10 && digitos.length <= 13;
+        };
+        const assuntoValido = (valor) => valor.trim().length >= 3;
+
+        // Cada campo obrigatório tem um validador e um aviso de erro com o mesmo nome.
+        const campos = [
+            { id: 'email', valido: (v) => emailValido(v.trim()) },
+            { id: 'telefone', valido: (v) => telefoneValido(v) },
+            { id: 'assunto', valido: (v) => assuntoValido(v) },
+        ].map((campo) => ({
+            ...campo,
+            input: document.getElementById(campo.id),
+            erro: document.getElementById('erro-' + campo.id),
+        }));
 
         const mostrarAviso = (texto, tipo) => {
             avisoEnvio.textContent = texto;
             avisoEnvio.className = 'aviso-envio ' + (tipo || '');
         };
 
-        const mensagens = formulario.dataset;
+        const marcarErro = (campo, invalido) => {
+            campo.erro.hidden = !invalido;
+            campo.input.setAttribute('aria-invalid', String(invalido));
+        };
 
         if (!chaveConfigurada) {
             botao.disabled = true;
             mostrarAviso(mensagens.msgConfig, 'erro');
         }
 
-        campoEmail.addEventListener('input', () => {
-            if (erroEmail.hidden || !emailValido(campoEmail.value.trim())) return;
-            erroEmail.hidden = true;
-            campoEmail.setAttribute('aria-invalid', 'false');
+        campos.forEach((campo) => {
+            campo.input.addEventListener('input', () => {
+                if (!campo.erro.hidden && campo.valido(campo.input.value)) marcarErro(campo, false);
+            });
         });
 
         formulario.addEventListener('submit', async (evento) => {
             evento.preventDefault();
-            const valor = campoEmail.value.trim();
-            if (!emailValido(valor)) {
-                erroEmail.hidden = false;
-                campoEmail.setAttribute('aria-invalid', 'true');
-                campoEmail.focus();
+
+            let primeiroInvalido = null;
+            campos.forEach((campo) => {
+                const invalido = !campo.valido(campo.input.value);
+                marcarErro(campo, invalido);
+                if (invalido && !primeiroInvalido) primeiroInvalido = campo.input;
+            });
+            if (primeiroInvalido) {
+                primeiroInvalido.focus();
                 return;
             }
-            erroEmail.hidden = true;
-            campoEmail.setAttribute('aria-invalid', 'false');
+
+            const dados = new FormData(formulario);
+            // O assunto do e-mail recebido inclui o que a pessoa escreveu no campo Assunto.
+            dados.set('subject', 'Site AXISORA: ' + dados.get('assunto').trim());
 
             botao.disabled = true;
             mostrarAviso(mensagens.msgEnviando, '');
@@ -112,10 +147,10 @@
                 const resposta = await fetch(formulario.action, {
                     method: 'POST',
                     headers: { Accept: 'application/json' },
-                    body: new FormData(formulario),
+                    body: dados,
                 });
-                const dados = await resposta.json();
-                if (dados.success) {
+                const resultado = await resposta.json();
+                if (resultado.success) {
                     formulario.reset();
                     mostrarAviso(mensagens.msgOk, 'sucesso');
                 } else {
