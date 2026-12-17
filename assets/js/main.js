@@ -55,6 +55,11 @@
     const atualizarTopo = () => botaoTopo.classList.toggle('visivel', window.scrollY > 600);
     atualizarTopo();
     window.addEventListener('scroll', atualizarTopo, { passive: true });
+    botaoTopo.addEventListener('click', (evento) => {
+        evento.preventDefault();
+        const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: semAnimacao ? 'auto' : 'smooth' });
+    });
 
     // Revelação suave dos elementos ao entrar na tela.
     const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
